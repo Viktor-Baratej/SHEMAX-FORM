@@ -1,0 +1,42 @@
+/* Buttons */
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.actions button {
+  border-radius: 12px;
+  padding: 12px 16px;
+  font: inherit;
+  font-weight: 800;
+  border: 1px solid rgba(0,0,0,.18);
+  cursor: pointer;
+  transition:
+    transform .15s ease,
+    box-shadow .15s ease,
+    background .15s ease;
+}
+
+.actions button[type="submit"] {
+  background: #111;
+  color: #fff;
+  border-color: #111;
+  box-shadow: 0 12px 26px rgba(0,0,0,.18);
+}
+
+.actions button[type="reset"] {
+  background: #fff;
+  color: var(--text);
+}
+
+.actions button:hover {
+  transform: translateY(-1px) scale(1.04);
+  box-shadow: 0 10px 24px rgba(0,0,0,.18);
+}
+
+.actions button:active {
+  transform: translateY(0) scale(1.04);
+}

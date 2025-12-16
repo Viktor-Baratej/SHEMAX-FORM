@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHEMAX - Warranty Form</title>
+
+  <link rel="stylesheet" href="./styles/resset.css" />
+  <link rel="stylesheet" href="./styles/global.css" />
+    <link rel="stylesheet" href="./styles/header.css" />
+    <link rel="stylesheet" href="./styles/form.css" />
+    <link rel="stylesheet" href="./styles/buttons.css" />
+    <link rel="stylesheet" href="./styles/toast.css" />
+    <link rel="stylesheet" href="./styles/responsive.css" />
+    
+</head>
+
+<body>
+  <!-- Toast container (must be inside body) -->
+  <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- HEADER -->
+  <header class="shemax-header">
+    <div class="shemax-banner">
+      <img src="./img/Знімок екрана 2025-12-16 123336.png" alt="SHEMAX-LOGO" />
+    </div>
+
+    <div class="shemax-intro">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="fr">FR</button>
+        <button type="button" class="lang-btn" data-lang="ua">UA</button>
+        <button type="button" class="lang-btn" data-lang="es">ES</button>
+      </div>
+
+      <h1 data-i18n="intro_title">
+        Congratulations! You are now the owner of premium SHEMAX equipment!
+      </h1>
+
+      <p data-i18n="intro_subtitle">
+        To activate your warranty, please enter your details:
+      </p>
+
+      <hr />
+
+      <p data-i18n="intro_second">
+        Félicitations, vous êtes devenu propriétaire d'un équipement haut de gamme de SHEMAX ! Pour activer le service de garantie, veuillez saisir vos données :
+      </p>
+
+      <p class="strong" data-i18n="intro_ua_bold">
+        Вітаємо! Ви стали власником преміум обладнання SHEMAX!
+      </p>
+
+      <p data-i18n="intro_ua_text">
+        Для активації гарантії введіть ваші дані:
+      </p>
+    </div>
+  </header>
+
+  <!-- FORM -->
+  <main class="wrap">
+    <h2 data-i18n="form_title">Warranty activation SHEMAX</h2>
+    <p data-i18n="form_desc">Fill in the details below. All blocks can be opened/closed.</p>
+
+    <!-- Progress bar (JS expects these IDs) -->
+    <div class="progress" aria-label="Form progress">
+      <div class="progress__top">
+        <span class="progress__label" data-i18n="progress_label">Progress</span>
+        <span class="progress__value" id="progressValue">0%</span>
+      </div>
+      <div class="progress__bar">
+        <div class="progress__fill" id="progressFill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <form id="warrantyForm" method="POST" action="#">
+      <!-- 1 -->
+      <details open>
+        <summary>
+          <span data-i18n="section1_summary">1) Country</span>
+          <span class="req">*</span>
+        </summary>
+
+        <div class="grid">
+          <label>
+            <span data-i18n="country_label">Country</span> <span class="req">*</span>
+            <select name="country" required data-field="country">
+              <option value="" selected disabled data-i18n="country_placeholder">Select a country</option>
+              <option>Greece / Греція</option>
+              <option>France / Франція</option>
+              <option>Italy / Італія</option>
+              <option>Belgium / Бельгія</option>
+              <option>Poland / Польща</option>
+              <option>Spain / Іспанія</option>
+              <option>Israel / Ізраїль</option>
+              <option>Montenegro / Чорногорія</option>
+              <option>Chile / Чілі</option>
+              <option>USA / Америка</option>
+              <option>Canada / Канада</option>
+              <option>Lithuania / Литва</option>
+              <option>Latvia / Латвія</option>
+              <option>Cyprus / Кіпр</option>
+              <option>Germany / Німеччина</option>
+              <option>Switzerland / Швецарія</option>
+              <option>Czech Republic / Чехія</option>
+              <option>Hungary / Угорщина</option>
+              <option>United Kingdom / Великобританія</option>
+              <option>Ukraine / Україна</option>
+              <option>Bulgaria / Болгарія</option>
+              <option>Ireland / Ірландія</option>
+              <option>Denmark / Данія</option>
+              <option>Norway / Норвегія</option>
+              <option>Turkey / Туреччина</option>
+              <option>Australia / Австралія</option>
+              <option>New Zealand / Нова Зеландія</option>
+              <option>Mexico / Мексика</option>
+              <option>Brazil / Бразилія</option>
+              <option>Argentina / Аргентина</option>
+              <option>Sweden / Швеція</option>
+              <option>Finland / Фінляндія</option>
+              <option>Romania / Румунія</option>
+              <option>Slovakia / Словаччина</option>
+              <option>Croatia / Хорватія</option>
+              <option>Other</option>
+            </select>
+          </label>
+
+          <label>
+            <span data-i18n="city_label">City</span>
+            <input
+              name="city"
+              type="text"
+              data-field="city"
+              data-i18n-placeholder="city_ph"
+              placeholder="For example, Milan"
+            />
+          </label>
+        </div>
+      </details>
+
+      <!-- 2 -->
+      <details>
+        <summary>
+          <span data-i18n="section2_summary">2) Purchase</span>
+        </summary>
+
+        <div class="grid">
+          <label>
+            <span data-i18n="shop_label">Store name where you purchased SHEMAX</span>
+            <input
+              name="shop_name"
+              type="text"
+              data-field="shop_name"
+              data-i18n-placeholder="shop_ph"
+              placeholder="Store name"
+            />
+          </label>
+
+          <label>
+            <span data-i18n="social_label">Instagram / Facebook link</span>
+            <input
+              name="social_link"
+              type="url"
+              data-field="social_link"
+              data-i18n-placeholder="social_ph"
+              placeholder="https://instagram.com/..."
+            />
+          </label>
+
+          <label>
+            <span data-i18n="product_label">Select product</span> <span class="req">*</span>
+            <select name="product" required data-field="product">
+              <option value="" selected disabled data-i18n="product_placeholder">Select product</option>
+              <option>STYLE PRO</option>
+              <option>STYLE X-PRO</option>
+              <option>STYLE V-PRO</option>
+              <option>Smart-V-Pro</option>
+              <option>DUO PRO</option>
+              <option>Bactericidal air recirculator</option>
+              <option>Lash - collector of toxic fumes</option>
+              <option>Cordless PRO UV/LED Nail Lamp</option>
+            </select>
+          </label>
+
+          <label>
+            <span data-i18n="serial_label">Serial number</span>
+            <input
+              name="serial_number"
+              type="text"
+              data-field="serial_number"
+              data-i18n-placeholder="serial_ph"
+              placeholder="Enter serial number"
+            />
+          </label>
+
+          <label>
+            <span data-i18n="date_label">Purchase date</span>
+            <input name="sale_date" type="date" data-field="sale_date" />
+          </label>
+        </div>
+      </details>
+
+      <!-- 3 -->
+      <details>
+        <summary>
+          <span data-i18n="section3_summary">3) Questions & ideas</span>
+        </summary>
+
+        <div class="grid">
+          <label>
+            <span data-i18n="questions_label">If you have questions — write to us</span>
+            <textarea
+              name="questions"
+              data-field="questions"
+              data-i18n-placeholder="questions_ph"
+              placeholder="Your message..."
+            ></textarea>
+          </label>
+
+          <label>
+            <span data-i18n="ideas_label">Ideas to improve SHEMAX</span>
+            <textarea
+              name="ideas"
+              data-field="ideas"
+              data-i18n-placeholder="ideas_ph"
+              placeholder="Your ideas..."
+            ></textarea>
+          </label>
+        </div>
+      </details>
+
+      <div class="actions">
+        <button type="submit" data-i18n="btn_submit">Submit</button>
+        <button type="reset" data-i18n="btn_reset">Reset</button>
+      </div>
+    </form>
+     <div class="shemax-banner">
+      <img src="./img/Знімок екрана 2025-12-16 123347.png" alt="SHEMAX-LOGO" />
+    </div>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
